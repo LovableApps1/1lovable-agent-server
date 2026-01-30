@@ -1,0 +1,22 @@
+node teste.jsimport fetch from "node-fetch"; const http = require("http"); const 
+response = await fetch("http://localhost:3000/prompt", {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: 
+  JSON.stringify({ prompt: "escreva algo legal" })
+function enviarPrompt(prompt, sessionName) {}); const data = JSON.stringify({ 
+  prompt });
+const data = await response.json(); console.log(data); const options = { hostname: 
+    "localhost", port: 3000, path: "/prompt", method: "POST", headers: {
+      "Content-Type": "application/json", "Content-Length": data.length
+    }
+  };
+  const req = http.request(options, (res) => { let body = ""; res.on("data", chunk 
+    => (body += chunk)); res.on("end", () => console.log(`${sessionName} -> 
+    Resposta do servidor:`, body));
+  });
+  req.on("error", err => console.error(`${sessionName} -> Erro na requisição:`, 
+  err)); req.write(data); req.end();
+}
+// Três sessões diferentes
+enviarPrompt("Olá da Session 1", "Session 1"); enviarPrompt("Olá da Session 2", 
+"Session 2");
+enviarPrompt("Olá da Session 3", "Session 3");
